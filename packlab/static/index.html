@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffefe4">
+  <title>PackLab · Carton planner</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="wrap mast"><a href="/">PackLab</a><span>Carton planner</span></header>
+  <main class="wrap">
+    <section class="intro"><h1>Pack the order.</h1><p>Assign items to identical cartons with a weight and volume limit. See whether a different packing order uses fewer cartons.</p></section>
+    <div class="workspace">
+      <form id="plan">
+        <h2>Order manifest</h2>
+        <label>Try an example<select id="example"><option value="kits">Workshop kits</option><option value="mixed">Mixed office supplies</option></select></label>
+        <label>Items by weight and volume<textarea id="manifest" rows="7" spellcheck="false" required></textarea></label>
+        <p class="field-hint">Use one line per item with the header <code>item,grams,ml</code>.</p>
+        <div class="limits">
+          <label>Max grams<input id="grams" type="number" min="1" max="1000000" value="10000" required></label>
+          <label>Max millilitres<input id="ml" type="number" min="1" max="1000000" value="10000" required></label>
+        </div>
+        <button id="run" class="primary">Compare packings</button>
+        <p id="status" role="status">Loading example…</p>
+      </form>
+      <section id="results" class="output" aria-labelledby="results-title" hidden>
+        <h2 id="results-title">Cartons needed</h2>
+        <div class="summary" aria-label="Choose a packing to inspect">
+          <button type="button" data-side="baseline" aria-pressed="false"><span>Input order</span><strong></strong></button>
+          <button type="button" data-side="largest_first" aria-pressed="false"><span>Largest first</span><strong></strong></button>
+          <button type="button" data-side="best" aria-pressed="true"><span>Best found</span><strong></strong></button>
+        </div>
+        <p id="explanation"></p>
+        <div class="cartons" id="cartons"></div>
+      </section>
+    </div>
+    <p class="foot">Carton capacity is modeled by weight and total volume. Check dimensions, protective padding, and handling needs before shipping.</p>
+  </main>
+</body>
+</html>
