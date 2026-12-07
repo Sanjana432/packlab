@@ -11,7 +11,7 @@
 <body>
   <header class="wrap mast"><a href="/">PackLab</a><span>Carton planner</span></header>
   <main class="wrap">
-    <section class="intro"><h1>Pack the order.</h1><p>Assign items to identical cartons with a weight and volume limit. See whether a different packing order uses fewer cartons.</p></section>
+    <section class="intro"><h1>Carton packing planner</h1><p>Compare how many cartons different packing orders need under the same weight and volume limits.</p></section>
     <div class="workspace">
       <form id="plan">
         <h2>Order manifest</h2>
@@ -25,14 +25,15 @@
         <button id="run" class="primary">Compare packings</button>
         <p id="status" role="status">Loading example…</p>
       </form>
-      <section id="results" class="output" aria-labelledby="results-title" hidden>
+      <section id="results" class="output" aria-labelledby="results-title" aria-busy="false" hidden>
         <h2 id="results-title">Cartons needed</h2>
-        <div class="summary" aria-label="Choose a packing to inspect">
+        <div class="summary" role="group" aria-label="Choose a packing to inspect">
           <button type="button" data-side="baseline" aria-pressed="false"><span>Input order</span><strong></strong></button>
           <button type="button" data-side="largest_first" aria-pressed="false"><span>Largest first</span><strong></strong></button>
           <button type="button" data-side="best" aria-pressed="true"><span>Best found</span><strong></strong></button>
         </div>
         <p id="explanation"></p>
+        <h3 id="active-plan"></h3>
         <div class="cartons" id="cartons"></div>
       </section>
     </div>

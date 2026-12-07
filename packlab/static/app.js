@@ -37,6 +37,8 @@ function renderCartons() {
       meter("Weight", box.grams, report.capacity.grams, "g"), meter("Volume", box.ml, report.capacity.ml, "mL"));
     return article;
   });
+  const plan = tabs.find(button => button.dataset.side === selected).querySelector("span").textContent;
+  byId("active-plan").textContent = plan + " packing";
   byId("cartons").replaceChildren(...cartons);
 }
 
@@ -44,6 +46,7 @@ async function compare(event) {
   event?.preventDefault();
   const current = ++request;
   run.disabled = true;
+  byId("results").setAttribute("aria-busy", "true");
   status.textContent = "Comparing carton assignments…";
   status.dataset.error = "false";
   try {
@@ -67,7 +70,10 @@ async function compare(event) {
     status.dataset.error = "true";
     status.textContent = error.message;
   } finally {
-    if (current === request) run.disabled = false;
+    if (current === request) {
+      run.disabled = false;
+      byId("results").setAttribute("aria-busy", "false");
+    }
   }
 }
 
