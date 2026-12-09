@@ -30,3 +30,5 @@ Toolkits,6000,6200
 - The lower bound is the larger of the total-weight and total-volume bounds. Cartons are identical. The model checks summed volume and weight. It does not model 3D geometry, stacking, padding, orientation, or carrier restrictions.
 
 A useful experiment is to measure the heuristic gap on small manifests with an optimal result. Vary the association between weight and volume to see which orderings fail. [First Fit analysis](https://doi.org/10.4230/LIPIcs.STACS.2013.538)
+
+[Engineering walkthrough](ENGINEERING.md) covers a reproducible comparison, the expected evidence, and the model boundary.
